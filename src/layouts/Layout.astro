@@ -27,6 +27,10 @@ const lang = Astro.currentLocale || "es";
 	</head>
 	<body>
 		<slot />
+		<script>
+			import clarity from "@microsoft/clarity";
+			clarity.init("vbr0072p03");
+		</script>
 	</body>
 </html>
 

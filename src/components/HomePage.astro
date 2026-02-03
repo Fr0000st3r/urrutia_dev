@@ -87,7 +87,7 @@ const t = useTranslations(lang as any);
                 {t("projects.desc")}
             </p>
 
-            <!-- Filter UI -->
+            <!-- Filter UI 
             <div class="flex gap-x-8 mt-10">
                 <button
                     class="filter-btn active text-[#D3E97A] font-bold uppercase text-[14px] transition-all cursor-pointer"
@@ -108,6 +108,7 @@ const t = useTranslations(lang as any);
                     {t("projects.filter.back")}
                 </button>
             </div>
+            -->
         </div>
 
         <div id="projects-list">
@@ -123,8 +124,7 @@ const t = useTranslations(lang as any);
                     "API Rest",
                     "HubSpot",
                 ]}
-                liveLink="https://..."
-                codeLink="https://..."
+                liveLink="https://pingospalomitas.com/"
             />
             <ProjectCard
                 title={t("projects.regio.title")}
@@ -138,8 +138,7 @@ const t = useTranslations(lang as any);
                     "Swiper",
                     "API Rest",
                 ]}
-                liveLink="https://..."
-                codeLink="https://..."
+                liveLink="https://promos.papelregio.com/"
             />
             <ProjectCard
                 title={t("projects.saba.title")}
@@ -147,15 +146,16 @@ const t = useTranslations(lang as any);
                 image="/img/saba_v__bio_website_ss.jpg"
                 category="front"
                 technologies={["Tailwind CSS", "Alpine.js", "AOS", "API Rest"]}
-                liveLink="https://..."
-                codeLink="https://..."
+                liveLink="https://promociones.saba.com.mx/v-bio"
             />
         </div>
     </section>
     <hr class="border-t border-[#484848] mx-auto" />
 </Layout>
 
-<script>
+<!-- Logica filtrado de proyectos -->
+
+<!-- <script>
     const buttons = document.querySelectorAll(".filter-btn");
     const projects = document.querySelectorAll(".project-card");
 
@@ -192,4 +192,4 @@ const t = useTranslations(lang as any);
             });
         });
     });
-</script>
+</script> -->
