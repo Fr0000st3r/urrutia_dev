@@ -1,0 +1,72 @@
+---
+import { useTranslations } from "../i18n/ui";
+
+const lang = Astro.currentLocale || "es";
+const t = useTranslations(lang as any);
+---
+
+<header class="w-full">
+    <nav class="container mx-auto px-4 py-6" aria-label="Main Navigation">
+        <div class="flex items-center justify-between">
+            <!-- Logo placeholder -->
+            <div class="logo text-[32px]">
+                <a
+                    href={lang === "es" ? "/" : "/en/"}
+                    class="text-white text-xl font-bold">Web Developer</a
+                >
+            </div>
+
+            <!-- Navigation Links & Language Switcher -->
+            <div class="flex items-center gap-8">
+                <ul class="flex space-x-6 text-[16px]">
+                    <li>
+                        <a
+                            href={lang === "es" ? "/" : "/en/"}
+                            class="text-white hover:text-[#D3E97A] transition-colors"
+                            >{t("nav.home")}</a
+                        >
+                    </li>
+                    <li>
+                        <a
+                            href="#work"
+                            class="text-white hover:text-[#D3E97A] transition-colors"
+                            >{t("nav.work")}</a
+                        >
+                    </li>
+                    <li>
+                        <a
+                            href="#about"
+                            class="text-white hover:text-[#D3E97A] transition-colors"
+                            >{t("nav.about")}</a
+                        >
+                    </li>
+                    <li>
+                        <a
+                            href="#contact"
+                            class="text-white hover:text-[#D3E97A] transition-colors"
+                            >{t("nav.contact")}</a
+                        >
+                    </li>
+                </ul>
+
+                <!-- Language Switcher -->
+                <div
+                    class="flex items-center bg-[#1A1A1A] rounded-full p-1 border border-[#484848]"
+                >
+                    <a
+                        href="/"
+                        class={`px-3 py-1 rounded-full text-[12px] font-bold transition-all ${lang === "es" ? "bg-[#D3E97A] text-black" : "text-white opacity-50 hover:opacity-100"}`}
+                    >
+                        ES
+                    </a>
+                    <a
+                        href="/en/"
+                        class={`px-3 py-1 rounded-full text-[12px] font-bold transition-all ${lang === "en" ? "bg-[#D3E97A] text-black" : "text-white opacity-50 hover:opacity-100"}`}
+                    >
+                        EN
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
