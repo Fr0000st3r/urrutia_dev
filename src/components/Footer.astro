@@ -1,0 +1,42 @@
+---
+import { useTranslations } from "../i18n/ui";
+
+const lang = Astro.currentLocale || "es";
+const t = useTranslations(lang as any);
+---
+
+<footer class="w-full py-[60px] border-t border-[#484848] mt-[80px]">
+    <div class="container mx-auto px-4 max-w-[1200px]">
+        <div
+            class="flex flex-col md:flex-row justify-between items-center gap-y-6"
+        >
+            <div class="flex flex-col gap-y-2">
+                <p
+                    class="text-[16px] font-bold text-white uppercase tracking-wider"
+                >
+                    {t("footer.copy")}
+                </p>
+                <p class="text-[14px] text-[#fff] opacity-50 font-[100]">
+                    {t("footer.built")}
+                </p>
+            </div>
+
+            <div class="flex gap-x-8">
+                <a
+                    href="https://www.linkedin.com/in/carlos-urrutia-66411424b/"
+                    target="_blank"
+                    class="text-white hover:text-[#D3E97A] transition-colors font-bold text-[14px] uppercase"
+                >
+                    LinkedIn
+                </a>
+                <a
+                    href="https://github.com/Fr0000st3r"
+                    target="_blank"
+                    class="text-white hover:text-[#D3E97A] transition-colors font-bold text-[14px] uppercase"
+                >
+                    GitHub
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>

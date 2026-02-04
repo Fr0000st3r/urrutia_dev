@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import "../styles/global.css";
 
 interface Props {
@@ -24,6 +25,7 @@ const lang = Astro.currentLocale || "es";
 			rel="stylesheet"
 		/>
 		<title>{title}</title>
+		<ClientRouter />
 	</head>
 	<body>
 		<slot />

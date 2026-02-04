@@ -2,8 +2,15 @@
 import Navbar from "./Navbar.astro";
 import Layout from "../layouts/Layout.astro";
 import ProjectCard from "./ProjectCard.astro";
+import Footer from "./Footer.astro";
+import ContactSection from "./ContactSection.astro";
 import { useTranslations } from "../i18n/ui";
 
+interface Props {
+    section?: "work" | "about" | "contact";
+}
+
+const { section = "work" } = Astro.props;
 const lang = Astro.currentLocale || "es";
 const t = useTranslations(lang as any);
 ---
@@ -28,7 +35,7 @@ const t = useTranslations(lang as any);
                         >{t("hero.button")}</a
                     >
                     <a
-                        href="https://linkedin.com"
+                        href="https://www.linkedin.com/in/carlos-urrutia-66411424b/"
                         target="_blank"
                         aria-label="LinkedIn"
                         class="hover:opacity-80 transition-opacity"
@@ -50,7 +57,7 @@ const t = useTranslations(lang as any);
                         >
                     </a>
                     <a
-                        href="https://github.com"
+                        href="https://github.com/Fr0000st3r"
                         target="_blank"
                         aria-label="GitHub"
                         class="hover:opacity-80 transition-opacity"
@@ -77,119 +84,166 @@ const t = useTranslations(lang as any);
             <img src="/img/io.jpg" alt="Carlos Urrutia" class="rounded-2xl" />
         </div>
     </section>
-    <hr class="border-t border-[#484848] mx-auto" />
-    <section id="work" class="flex flex-col max-w-[1200px] mx-auto my-[80px]">
-        <div class="flex flex-col w-[600px] mb-[80px]">
-            <p class="text-[60px] font-bold text-[#fff] leading-[1.2]">
-                {t("projects.title")}
-            </p>
-            <p class="text-[18px] mt-2 font-[100] text-[#fff] leading-[1.2]">
-                {t("projects.desc")}
-            </p>
 
-            <!-- Filter UI 
-            <div class="flex gap-x-8 mt-10">
-                <button
-                    class="filter-btn active text-[#D3E97A] font-bold uppercase text-[14px] transition-all cursor-pointer"
-                    data-filter="all"
-                >
-                    {t("projects.filter.all")}
-                </button>
-                <button
-                    class="filter-btn text-[#fff] opacity-50 hover:opacity-100 font-bold uppercase text-[14px] transition-all cursor-pointer"
-                    data-filter="front"
-                >
-                    {t("projects.filter.front")}
-                </button>
-                <button
-                    class="filter-btn text-[#fff] opacity-50 hover:opacity-100 font-bold uppercase text-[14px] transition-all cursor-pointer"
-                    data-filter="back"
-                >
-                    {t("projects.filter.back")}
-                </button>
-            </div>
-            -->
+    <hr class="border-t border-[#484848] mx-auto" />
+
+    <!-- Contenedor dinámico de secciones -->
+    <div id="dynamic-content-wrapper">
+        <div
+            id="section-about"
+            class={section === "about" ? "block" : "hidden"}
+        >
+            <section
+                class="flex max-w-[1200px] mx-auto gap-x-[80px] my-[80px] items-center"
+            >
+                <div class="flex flex-col flex-1">
+                    <h2
+                        class="text-[60px] font-bold text-[#fff] leading-[1.2] mb-8"
+                    >
+                        {t("about.title")}
+                    </h2>
+                    <div class="space-y-6">
+                        <p
+                            class="text-[20px] text-[#fff] leading-[1.6] font-[100]"
+                        >
+                            {t("about.desc")}
+                        </p>
+                    </div>
+                </div>
+            </section>
         </div>
 
-        <div id="projects-list">
-            <ProjectCard
-                title={t("projects.los-pingos.title")}
-                description={t("projects.los-pingos.desc")}
-                image="/img/los_pingos_website_ss.jpg"
-                category="front"
-                technologies={[
-                    "Astro",
-                    "Tailwind CSS",
-                    "JavaScript",
-                    "API Rest",
-                    "HubSpot",
-                ]}
-                liveLink="https://pingospalomitas.com/"
-            />
-            <ProjectCard
-                title={t("projects.regio.title")}
-                description={t("projects.regio.desc")}
-                image="/img/regio_website_ss.jpg"
-                category="back"
-                technologies={[
-                    "Tailwind CSS",
-                    "Alpine.js",
-                    "AOS",
-                    "Swiper",
-                    "API Rest",
-                ]}
-                liveLink="https://promos.papelregio.com/"
-            />
-            <ProjectCard
-                title={t("projects.saba.title")}
-                description={t("projects.saba.desc")}
-                image="/img/saba_v__bio_website_ss.jpg"
-                category="front"
-                technologies={["Tailwind CSS", "Alpine.js", "AOS", "API Rest"]}
-                liveLink="https://promociones.saba.com.mx/v-bio"
-            />
+        <div id="section-work" class={section === "work" ? "block" : "hidden"}>
+            <section class="flex flex-col max-w-[1200px] mx-auto my-[80px]">
+                <div class="flex flex-col w-[600px] mb-[80px]">
+                    <p class="text-[60px] font-bold text-[#fff] leading-[1.2]">
+                        {t("projects.title")}
+                    </p>
+                    <p
+                        class="text-[18px] mt-2 font-[100] text-[#fff] leading-[1.2]"
+                    >
+                        {t("projects.desc")}
+                    </p>
+                </div>
+
+                <div id="projects-list">
+                    <ProjectCard
+                        title={t("projects.los-pingos.title")}
+                        description={t("projects.los-pingos.desc")}
+                        image="/img/los_pingos_website_ss.jpg"
+                        category="front"
+                        technologies={[
+                            "Astro",
+                            "Tailwind CSS",
+                            "JavaScript",
+                            "API Rest",
+                            "HubSpot",
+                        ]}
+                        liveLink="https://pingospalomitas.com/"
+                    />
+                    <ProjectCard
+                        title={t("projects.regio.title")}
+                        description={t("projects.regio.desc")}
+                        image="/img/regio_website_ss.jpg"
+                        category="back"
+                        technologies={[
+                            "Tailwind CSS",
+                            "Alpine.js",
+                            "AOS",
+                            "Swiper",
+                            "API Rest",
+                        ]}
+                        liveLink="https://promos.papelregio.com/"
+                    />
+                    <ProjectCard
+                        title={t("projects.saba.title")}
+                        description={t("projects.saba.desc")}
+                        image="/img/saba_v__bio_website_ss.jpg"
+                        category="front"
+                        technologies={[
+                            "Tailwind CSS",
+                            "Alpine.js",
+                            "AOS",
+                            "API Rest",
+                        ]}
+                        liveLink="https://promociones.saba.com.mx/v-bio"
+                    />
+                </div>
+            </section>
         </div>
-    </section>
-    <hr class="border-t border-[#484848] mx-auto" />
+
+        <div
+            id="section-contact"
+            class={section === "contact" ? "block" : "hidden"}
+        >
+            <hr class="border-t border-[#484848] mx-auto" />
+            <ContactSection />
+        </div>
+    </div>
+
+    <Footer />
 </Layout>
 
-<!-- Logica filtrado de proyectos -->
+<script>
+    // Escuchar el evento personalizado del Navbar para cambiar de sección
+    document.addEventListener("switch-section", (e: any) => {
+        const targetSection = e.detail.section;
+        const workDiv = document.getElementById("section-work");
+        const aboutDiv = document.getElementById("section-about");
+        const contactDiv = document.getElementById("section-contact");
 
-<!-- <script>
-    const buttons = document.querySelectorAll(".filter-btn");
-    const projects = document.querySelectorAll(".project-card");
+        if (workDiv && aboutDiv && contactDiv) {
+            [workDiv, aboutDiv, contactDiv].forEach((div) =>
+                div.classList.add("hidden"),
+            );
 
-    buttons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-            const filter = btn.getAttribute("data-filter");
+            let targetElement: HTMLElement | null = null;
+            if (targetSection === "about") {
+                aboutDiv.classList.remove("hidden");
+                targetElement = aboutDiv;
+            } else if (targetSection === "contact") {
+                contactDiv.classList.remove("hidden");
+                targetElement = contactDiv;
+            } else {
+                workDiv.classList.remove("hidden");
+                targetElement = workDiv;
+            }
 
-            // Actualizar estilos de botones
-            buttons.forEach((b) => {
-                b.classList.remove("text-[#D3E97A]", "active");
-                b.classList.add("text-[#fff]", "opacity-50");
-            });
-            btn.classList.add("text-[#D3E97A]", "active");
-            btn.classList.remove("text-[#fff]", "opacity-50");
+            // Scroll suave hasta la sección
+            if (targetElement) {
+                const headerOffset = 100; // Altura aproximada del navbar sticky
+                const elementPosition =
+                    targetElement.getBoundingClientRect().top;
+                const offsetPosition =
+                    elementPosition + window.pageYOffset - headerOffset;
 
-            // Filtrar proyectos
-            projects.forEach((project) => {
-                const category = project.getAttribute("data-category");
-                const htmlProject = project as HTMLElement;
-
-                if (filter === "all" || category === filter) {
-                    htmlProject.style.display = "flex";
-                    setTimeout(() => {
-                        htmlProject.style.opacity = "1";
-                        htmlProject.style.transform = "translateY(0)";
-                    }, 50);
-                } else {
-                    htmlProject.style.opacity = "0";
-                    htmlProject.style.transform = "translateY(20px)";
-                    setTimeout(() => {
-                        htmlProject.style.display = "none";
-                    }, 500);
-                }
-            });
-        });
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: "smooth",
+                });
+            }
+        }
     });
-</script> -->
+
+    // Asegurarse de que la sección correcta esté visible al cargar (por si acaso)
+    document.addEventListener("astro:page-load", () => {
+        const pathname = window.location.pathname;
+        const workDiv = document.getElementById("section-work");
+        const aboutDiv = document.getElementById("section-about");
+        const contactDiv = document.getElementById("section-contact");
+
+        if (workDiv && aboutDiv && contactDiv) {
+            [workDiv, aboutDiv, contactDiv].forEach((div) =>
+                div.classList.add("hidden"),
+            );
+
+            if (pathname.includes("/about")) {
+                aboutDiv.classList.remove("hidden");
+            } else if (pathname.includes("/contact")) {
+                contactDiv.classList.remove("hidden");
+            } else {
+                workDiv.classList.remove("hidden");
+            }
+        }
+    });
+</script>

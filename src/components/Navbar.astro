@@ -3,9 +3,14 @@ import { useTranslations } from "../i18n/ui";
 
 const lang = Astro.currentLocale || "es";
 const t = useTranslations(lang as any);
+const pathname = Astro.url.pathname;
+const isAbout = pathname.includes("/about");
+const isContact = pathname.includes("/contact");
 ---
 
-<header class="w-full">
+<header
+    class="w-full sticky top-0 z-50 bg-[#0a0a0a]/80 backdrop-blur-md border-b border-[#484848]/30"
+>
     <nav class="container mx-auto px-4 py-6" aria-label="Main Navigation">
         <div class="flex items-center justify-between">
             <!-- Logo placeholder -->
@@ -28,21 +33,21 @@ const t = useTranslations(lang as any);
                     </li>
                     <li>
                         <a
-                            href="#work"
+                            href={lang === "es" ? "/" : "/en/"}
                             class="text-white hover:text-[#D3E97A] transition-colors"
                             >{t("nav.work")}</a
                         >
                     </li>
                     <li>
                         <a
-                            href="#about"
+                            href={lang === "es" ? "/about" : "/en/about"}
                             class="text-white hover:text-[#D3E97A] transition-colors"
                             >{t("nav.about")}</a
                         >
                     </li>
                     <li>
                         <a
-                            href="#contact"
+                            href={lang === "es" ? "/contact" : "/en/contact"}
                             class="text-white hover:text-[#D3E97A] transition-colors"
                             >{t("nav.contact")}</a
                         >
@@ -51,17 +56,27 @@ const t = useTranslations(lang as any);
 
                 <!-- Language Switcher -->
                 <div
-                    class="flex items-center bg-[#1A1A1A] rounded-full p-1 border border-[#484848]"
+                    class="language-switcher-container relative flex items-center bg-[#1A1A1A] rounded-full p-1 border border-[#484848] overflow-hidden w-[100px]"
                 >
+                    <!-- Sliding Pill background -->
+                    <div
+                        class={`absolute h-[calc(100%-8px)] w-[calc(50%-4px)] bg-[#D3E97A] rounded-full transition-transform duration-300 ease-in-out z-0 ${lang === "en" ? "translate-x-full" : "translate-x-0"}`}
+                    >
+                    </div>
+
                     <a
-                        href="/"
-                        class={`px-3 py-1 rounded-full text-[12px] font-bold transition-all ${lang === "es" ? "bg-[#D3E97A] text-black" : "text-white opacity-50 hover:opacity-100"}`}
+                        href={isAbout ? "/about" : isContact ? "/contact" : "/"}
+                        class={`relative z-10 flex-1 py-1 rounded-full text-[12px] font-bold transition-colors duration-300 text-center ${lang === "es" ? "text-black" : "text-white opacity-50 hover:opacity-100"}`}
                     >
                         ES
                     </a>
                     <a
-                        href="/en/"
-                        class={`px-3 py-1 rounded-full text-[12px] font-bold transition-all ${lang === "en" ? "bg-[#D3E97A] text-black" : "text-white opacity-50 hover:opacity-100"}`}
+                        href={isAbout
+                            ? "/en/about"
+                            : isContact
+                              ? "/en/contact"
+                              : "/en/"}
+                        class={`relative z-10 flex-1 py-1 rounded-full text-[12px] font-bold transition-colors duration-300 text-center ${lang === "en" ? "text-black" : "text-white opacity-50 hover:opacity-100"}`}
                     >
                         EN
                     </a>
@@ -70,3 +85,53 @@ const t = useTranslations(lang as any);
         </div>
     </nav>
 </header>
+
+<script>
+    function handleSectionLinks() {
+        const links = document.querySelectorAll("nav a");
+
+        links.forEach((link) => {
+            link.addEventListener("click", (e) => {
+                const href = link.getAttribute("href");
+                if (!href) return;
+
+                // Excluir el switch de idioma
+                const isLanguageSwitch = link.closest(
+                    ".language-switcher-container",
+                );
+                if (isLanguageSwitch) return;
+
+                // Solo interceptar si es un cambio entre "/" , "/about" o "/contact"
+                const isSectionLink =
+                    href === "/" ||
+                    href === "/en/" ||
+                    href === "/about" ||
+                    href === "/en/about" ||
+                    href === "/contact" ||
+                    href === "/en/contact";
+
+                if (isSectionLink) {
+                    e.preventDefault();
+
+                    let nextSection = "work";
+                    if (href.includes("about")) nextSection = "about";
+                    if (href.includes("contact")) nextSection = "contact";
+
+                    // Actualizar URL sin recargar
+                    window.history.pushState({}, "", href);
+
+                    // Disparar evento para que HomePage.astro cambie el contenido
+                    document.dispatchEvent(
+                        new CustomEvent("switch-section", {
+                            detail: { section: nextSection },
+                        }),
+                    );
+                }
+            });
+        });
+    }
+
+    // Ejecutar al cargar y tras cada transición de Astro
+    handleSectionLinks();
+    document.addEventListener("astro:after-swap", handleSectionLinks);
+</script>
