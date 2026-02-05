@@ -7,7 +7,7 @@ export const defaultLang = 'es';
 
 export const ui = {
     en: {
-        // 'nav.home': 'Home',
+        'nav.home': 'Home',
         'nav.work': 'Projects',
         // 'nav.about': 'About',
         'nav.contact': 'Contact',
@@ -44,7 +44,7 @@ export const ui = {
         'contact.success': 'Thank you! Your message has been sent successfully. I will get back to you soon.',
     },
     es: {
-        // 'nav.home': 'Inicio',
+        'nav.home': 'Inicio',
         'nav.work': 'Proyectos',
         // 'nav.about': 'Sobre mí',
         'nav.contact': 'Contacto',
