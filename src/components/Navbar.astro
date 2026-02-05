@@ -11,26 +11,76 @@ const isContact = pathname.includes("/contact");
 <header
     class="w-full sticky top-0 z-50 bg-[#0a0a0a]/80 backdrop-blur-md border-b border-[#484848]/30"
 >
-    <nav class="container mx-auto px-4 py-6" aria-label="Main Navigation">
+    <nav
+        class="container mx-auto px-4 py-4 md:py-6"
+        aria-label="Main Navigation"
+    >
         <div class="flex items-center justify-between">
-            <!-- Logo placeholder -->
-            <div class="logo text-[32px]">
+            <!-- Logo Section -->
+            <div class="logo">
                 <a
                     href={lang === "es" ? "/" : "/en/"}
-                    class="text-white text-xl font-bold">Web Developer</a
+                    class="text-white text-xl md:text-2xl font-bold whitespace-nowrap"
+                    >Web Developer</a
                 >
             </div>
 
-            <!-- Navigation Links & Language Switcher -->
-            <div class="flex items-center gap-8">
+            <!-- Hamburger Button (Mobile) -->
+            <button
+                id="mobile-menu-btn"
+                class="md:hidden text-white p-2 focus:outline-none"
+                aria-label="Toggle Menu"
+            >
+                <svg
+                    id="menu-icon"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="32"
+                    height="32"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    ><line x1="3" y1="12" x2="21" y2="12"></line><line
+                        x1="3"
+                        y1="6"
+                        x2="21"
+                        y2="6"></line><line x1="3" y1="18" x2="21" y2="18"
+                    ></line></svg
+                >
+                <svg
+                    id="close-icon"
+                    class="hidden"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="32"
+                    height="32"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    ><line x1="18" y1="6" x2="6" y2="18"></line><line
+                        x1="6"
+                        y1="6"
+                        x2="18"
+                        y2="18"></line></svg
+                >
+            </button>
+
+            <!-- Navigation Links & Language Switcher (Desktop) -->
+            <div class="hidden md:flex items-center gap-8">
                 <ul class="flex space-x-6 text-[16px]">
-                    <li>
+                    {
+                        /* <li>
                         <a
                             href={lang === "es" ? "/" : "/en/"}
                             class="text-white hover:text-[#D3E97A] transition-colors"
                             >{t("nav.home")}</a
                         >
-                    </li>
+                    </li> */
+                    }
                     <li>
                         <a
                             href={lang === "es" ? "/" : "/en/"}
@@ -38,13 +88,15 @@ const isContact = pathname.includes("/contact");
                             >{t("nav.work")}</a
                         >
                     </li>
-                    <li>
+                    {
+                        /* <li>
                         <a
                             href={lang === "es" ? "/about" : "/en/about"}
                             class="text-white hover:text-[#D3E97A] transition-colors"
                             >{t("nav.about")}</a
                         >
-                    </li>
+                    </li> */
+                    }
                     <li>
                         <a
                             href={lang === "es" ? "/contact" : "/en/contact"}
@@ -58,7 +110,6 @@ const isContact = pathname.includes("/contact");
                 <div
                     class="language-switcher-container relative flex items-center bg-[#1A1A1A] rounded-full p-1 border border-[#484848] overflow-hidden w-[100px]"
                 >
-                    <!-- Sliding Pill background -->
                     <div
                         class={`absolute h-[calc(100%-8px)] w-[calc(50%-4px)] bg-[#D3E97A] rounded-full transition-transform duration-300 ease-in-out z-0 ${lang === "en" ? "translate-x-full" : "translate-x-0"}`}
                     >
@@ -83,25 +134,104 @@ const isContact = pathname.includes("/contact");
                 </div>
             </div>
         </div>
+
+        <!-- Mobile Menu Overlay - Visible only on small screens when toggled -->
+        <div
+            id="mobile-menu"
+            class="hidden md:hidden pt-8 pb-4 transition-all duration-300"
+        >
+            <ul class="flex flex-col space-y-4 text-[18px] mb-8">
+                {
+                    /* <li>
+                    <a
+                        href={lang === "es" ? "/" : "/en/"}
+                        class="text-white block py-2">{t("nav.home")}</a
+                    >
+                </li> */
+                }
+                <li>
+                    <a
+                        href={lang === "es" ? "/" : "/en/"}
+                        class="text-white block py-2">{t("nav.work")}</a
+                    >
+                </li>
+                {
+                    /* <li>
+                    <a
+                        href={lang === "es" ? "/about" : "/en/about"}
+                        class="text-white block py-2">{t("nav.about")}</a
+                    >
+                </li> */
+                }
+                <li>
+                    <a
+                        href={lang === "es" ? "/contact" : "/en/contact"}
+                        class="text-white block py-2">{t("nav.contact")}</a
+                    >
+                </li>
+            </ul>
+
+            <div class="flex justify-start">
+                <!-- Mobile Language Switcher (simpler style) -->
+                <div
+                    class="flex bg-[#1A1A1A] rounded-full p-1 border border-[#484848]"
+                >
+                    <a
+                        href={isAbout ? "/about" : isContact ? "/contact" : "/"}
+                        class={`px-6 py-2 rounded-full text-[14px] font-bold transition-all ${lang === "es" ? "bg-[#D3E97A] text-black" : "text-white"}`}
+                        >ES</a
+                    >
+                    <a
+                        href={isAbout
+                            ? "/en/about"
+                            : isContact
+                              ? "/en/contact"
+                              : "/en/"}
+                        class={`px-6 py-2 rounded-full text-[14px] font-bold transition-all ${lang === "en" ? "bg-[#D3E97A] text-black" : "text-white"}`}
+                        >EN</a
+                    >
+                </div>
+            </div>
+        </div>
     </nav>
 </header>
 
 <script>
-    function handleSectionLinks() {
+    function setupNavbar() {
+        const btn = document.getElementById("mobile-menu-btn");
+        const menu = document.getElementById("mobile-menu");
+        const menuIcon = document.getElementById("menu-icon");
+        const closeIcon = document.getElementById("close-icon");
         const links = document.querySelectorAll("nav a");
 
+        // Toggle mobile menu
+        btn?.addEventListener("click", () => {
+            menu?.classList.toggle("hidden");
+            menuIcon?.classList.toggle("hidden");
+            closeIcon?.classList.toggle("hidden");
+        });
+
+        // Intercept links for soft switching
         links.forEach((link) => {
             link.addEventListener("click", (e) => {
                 const href = link.getAttribute("href");
                 if (!href) return;
 
-                // Excluir el switch de idioma
-                const isLanguageSwitch = link.closest(
-                    ".language-switcher-container",
-                );
-                if (isLanguageSwitch) return;
+                // Close mobile menu on click
+                if (!menu?.classList.contains("hidden")) {
+                    menu?.classList.add("hidden");
+                    menuIcon?.classList.remove("hidden");
+                    closeIcon?.classList.add("hidden");
+                }
 
-                // Solo interceptar si es un cambio entre "/" , "/about" o "/contact"
+                // If it's a language switch, let it follow the link
+                if (
+                    link.classList.contains("mobile-lang-link") ||
+                    link.closest(".language-switcher-container")
+                ) {
+                    return;
+                }
+
                 const isSectionLink =
                     href === "/" ||
                     href === "/en/" ||
@@ -112,15 +242,11 @@ const isContact = pathname.includes("/contact");
 
                 if (isSectionLink) {
                     e.preventDefault();
-
                     let nextSection = "work";
                     if (href.includes("about")) nextSection = "about";
                     if (href.includes("contact")) nextSection = "contact";
 
-                    // Actualizar URL sin recargar
                     window.history.pushState({}, "", href);
-
-                    // Disparar evento para que HomePage.astro cambie el contenido
                     document.dispatchEvent(
                         new CustomEvent("switch-section", {
                             detail: { section: nextSection },
@@ -131,7 +257,7 @@ const isContact = pathname.includes("/contact");
         });
     }
 
-    // Ejecutar al cargar y tras cada transición de Astro
-    handleSectionLinks();
-    document.addEventListener("astro:after-swap", handleSectionLinks);
+    setupNavbar();
+    // Re-run setup after Astro page transitions
+    document.addEventListener("astro:after-swap", setupNavbar);
 </script>

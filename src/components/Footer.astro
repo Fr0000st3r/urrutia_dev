@@ -5,18 +5,22 @@ const lang = Astro.currentLocale || "es";
 const t = useTranslations(lang as any);
 ---
 
-<footer class="w-full py-[60px] border-t border-[#484848] mt-[80px]">
+<footer
+    class="w-full py-10 md:py-[60px] border-t border-[#484848]/30 mt-10 md:mt-[80px]"
+>
     <div class="container mx-auto px-4 max-w-[1200px]">
         <div
-            class="flex flex-col md:flex-row justify-between items-center gap-y-6"
+            class="flex flex-col md:flex-row justify-between items-center gap-y-6 text-center md:text-left"
         >
             <div class="flex flex-col gap-y-2">
                 <p
-                    class="text-[16px] font-bold text-white uppercase tracking-wider"
+                    class="text-[14px] md:text-[16px] font-bold text-white uppercase tracking-wider"
                 >
                     {t("footer.copy")}
                 </p>
-                <p class="text-[14px] text-[#fff] opacity-50 font-[100]">
+                <p
+                    class="text-[12px] md:text-[14px] text-[#fff] opacity-50 font-[100]"
+                >
                     {t("footer.built")}
                 </p>
             </div>
@@ -25,14 +29,14 @@ const t = useTranslations(lang as any);
                 <a
                     href="https://www.linkedin.com/in/carlos-urrutia-66411424b/"
                     target="_blank"
-                    class="text-white hover:text-[#D3E97A] transition-colors font-bold text-[14px] uppercase"
+                    class="text-white hover:text-[#D3E97A] transition-colors font-bold text-[12px] md:text-[14px] uppercase tracking-widest"
                 >
                     LinkedIn
                 </a>
                 <a
                     href="https://github.com/Fr0000st3r"
                     target="_blank"
-                    class="text-white hover:text-[#D3E97A] transition-colors font-bold text-[14px] uppercase"
+                    class="text-white hover:text-[#D3E97A] transition-colors font-bold text-[12px] md:text-[14px] uppercase tracking-widest"
                 >
                     GitHub
                 </a>

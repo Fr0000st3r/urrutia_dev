@@ -17,94 +17,112 @@ const t = useTranslations(lang as any);
 
 <Layout title={t("nav.home") + " | Carlos Urrutia"}>
     <Navbar />
-    <section class="flex max-w-[1200px] mx-auto gap-x-[80px] my-[80px]">
+
+    <!-- Hero Section - Introduction and main CTA -->
+    <section
+        class="flex flex-col-reverse lg:flex-row max-w-[1200px] mx-auto gap-10 lg:gap-x-[80px] my-10 lg:my-[80px] px-4"
+    >
         <div
-            class="text-[#fff] max-w-[544px] flex flex-col items-center justify-center"
+            class="text-[#fff] w-full lg:max-w-[544px] flex flex-col items-center lg:items-start justify-center text-center lg:text-left"
         >
             <div>
-                <p class="text-[80px] leading-[1.2]">
+                <p
+                    class="text-[48px] md:text-[60px] lg:text-[80px] leading-[1.1] font-bold"
+                >
                     {t("hero.title")}
                 </p>
-                <p class="text-[18px] mt-2 font-[100]">
+                <p
+                    class="text-[16px] md:text-[18px] mt-4 font-[100] opacity-80"
+                >
                     {t("hero.desc")}
                 </p>
-                <div class="flex items-center gap-x-4 mt-10">
+                <div
+                    class="flex items-center justify-center lg:justify-start gap-x-4 mt-8 lg:mt-10"
+                >
                     <a
-                        href="#contact"
-                        class="text-black bg-[#D3E97A] py-3 px-[28px] rounded-full font-bold uppercase text-[16px] hover:opacity-90 transition-opacity"
+                        id="hero-talk-btn"
+                        href={lang === "es" ? "/about" : "/en/about"}
+                        class="text-black bg-[#D3E97A] py-3 px-[20px] md:px-[28px] rounded-full font-bold uppercase text-[14px] md:text-[16px] hover:opacity-90 transition-opacity cursor-pointer"
                         >{t("hero.button")}</a
                     >
-                    <a
-                        href="https://www.linkedin.com/in/carlos-urrutia-66411424b/"
-                        target="_blank"
-                        aria-label="LinkedIn"
-                        class="hover:opacity-80 transition-opacity"
-                    >
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="32"
-                            height="32"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="#D3E97A"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            ><path
-                                d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
-                            ></path><rect width="4" height="12" x="2" y="9"
-                            ></rect><circle cx="4" cy="4" r="2"></circle></svg
+                    <div class="flex gap-4">
+                        <a
+                            href="https://www.linkedin.com/in/carlos-urrutia-66411424b/"
+                            target="_blank"
+                            aria-label="LinkedIn"
+                            class="hover:opacity-80 transition-opacity"
                         >
-                    </a>
-                    <a
-                        href="https://github.com/Fr0000st3r"
-                        target="_blank"
-                        aria-label="GitHub"
-                        class="hover:opacity-80 transition-opacity"
-                    >
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="32"
-                            height="32"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="#D3E97A"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            ><path
-                                d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
-                            ></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="28"
+                                height="28"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="#D3E97A"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                ><path
+                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                                ></path><rect width="4" height="12" x="2" y="9"
+                                ></rect><circle cx="4" cy="4" r="2"
+                                ></circle></svg
+                            >
+                        </a>
+                        <a
+                            href="https://github.com/Fr0000st3r"
+                            target="_blank"
+                            aria-label="GitHub"
+                            class="hover:opacity-80 transition-opacity"
                         >
-                    </a>
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="28"
+                                height="28"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="#D3E97A"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                ><path
+                                    d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
+                                ></path><path d="M9 18c-4.51 2-5-2-7-2"
+                                ></path></svg
+                            >
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="max-w-[600px]">
-            <img src="/img/io.jpg" alt="Carlos Urrutia" class="rounded-2xl" />
+        <div class="w-full lg:max-w-[600px] flex justify-center">
+            <img
+                src="/img/io.jpg"
+                alt="Carlos Urrutia"
+                class="rounded-2xl w-full max-w-[400px] lg:max-w-full h-auto object-cover"
+            />
         </div>
     </section>
 
-    <hr class="border-t border-[#484848] mx-auto" />
+    <hr class="border-t border-[#484848] mx-auto opacity-30" />
 
-    <!-- Contenedor dinámico de secciones -->
-    <div id="dynamic-content-wrapper">
+    <!-- Dynamic Content Section - Changes based on navigation without page reload -->
+    <div id="dynamic-content-wrapper" class="px-4">
+        <!-- About Section - Detailed bio -->
         <div
             id="section-about"
             class={section === "about" ? "block" : "hidden"}
         >
-            <section
-                class="flex max-w-[1200px] mx-auto gap-x-[80px] my-[80px] items-center"
-            >
-                <div class="flex flex-col flex-1">
+            <section class="max-w-[1200px] mx-auto my-10 lg:my-[80px]">
+                <div class="flex flex-col w-full">
                     <h2
-                        class="text-[60px] font-bold text-[#fff] leading-[1.2] mb-8"
+                        class="text-[40px] md:text-[50px] lg:text-[60px] font-bold text-[#fff] leading-[1.1] mb-6 lg:mb-8 text-center lg:text-left"
                     >
                         {t("about.title")}
                     </h2>
-                    <div class="space-y-6">
+                    <div class="space-y-6 max-w-[900px]">
                         <p
-                            class="text-[20px] text-[#fff] leading-[1.6] font-[100]"
+                            class="text-[18px] md:text-[20px] text-[#fff] leading-[1.6] font-[100] opacity-90"
                         >
                             {t("about.desc")}
                         </p>
@@ -113,20 +131,27 @@ const t = useTranslations(lang as any);
             </section>
         </div>
 
+        <!-- Work/Projects Section - List of featured projects -->
         <div id="section-work" class={section === "work" ? "block" : "hidden"}>
-            <section class="flex flex-col max-w-[1200px] mx-auto my-[80px]">
-                <div class="flex flex-col w-[600px] mb-[80px]">
-                    <p class="text-[60px] font-bold text-[#fff] leading-[1.2]">
+            <section
+                class="flex flex-col max-w-[1200px] mx-auto my-10 lg:my-[80px]"
+            >
+                <div
+                    class="flex flex-col w-full lg:w-[600px] mb-10 lg:mb-[80px] text-center lg:text-left"
+                >
+                    <p
+                        class="text-[40px] md:text-[50px] lg:text-[60px] font-bold text-[#fff] leading-[1.1]"
+                    >
                         {t("projects.title")}
                     </p>
                     <p
-                        class="text-[18px] mt-2 font-[100] text-[#fff] leading-[1.2]"
+                        class="text-[16px] md:text-[18px] mt-4 font-[100] text-[#fff] leading-[1.4] opacity-80"
                     >
                         {t("projects.desc")}
                     </p>
                 </div>
 
-                <div id="projects-list">
+                <div id="projects-list" class="space-y-10 lg:space-y-20">
                     <ProjectCard
                         title={t("projects.los-pingos.title")}
                         description={t("projects.los-pingos.desc")}
@@ -172,61 +197,84 @@ const t = useTranslations(lang as any);
             </section>
         </div>
 
+        <!-- Contact Section -->
         <div
             id="section-contact"
             class={section === "contact" ? "block" : "hidden"}
         >
-            <hr class="border-t border-[#484848] mx-auto" />
-            <ContactSection />
+            <div class="my-10 lg:my-[80px]">
+                <ContactSection />
+            </div>
         </div>
     </div>
 
     <Footer />
+
+    <!-- Jhin Easter Egg Overlay - Secret content triggered by "4444" -->
+    <div
+        id="jhin-overlay"
+        class="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 opacity-0 pointer-events-none transition-opacity duration-700 select-none"
+    >
+        <div class="text-center">
+            <h2
+                id="jhin-text"
+                class="text-[150px] md:text-[250px] font-black italic text-[#D3E97A] leading-none mb-4 opacity-0 scale-50 transition-all duration-500"
+            >
+                FOUR!
+            </h2>
+            <p
+                id="jhin-quote"
+                class="text-[20px] md:text-[24px] text-white font-[100] opacity-0 translate-y-10 transition-all duration-1000 delay-500"
+            >
+                "In carnage, I bloom, like a flower in the dawn."
+            </p>
+        </div>
+    </div>
 </Layout>
 
 <script>
-    // Escuchar el evento personalizado del Navbar para cambiar de sección
-    document.addEventListener("switch-section", (e: any) => {
-        const targetSection = e.detail.section;
-        const workDiv = document.getElementById("section-work");
-        const aboutDiv = document.getElementById("section-about");
-        const contactDiv = document.getElementById("section-contact");
+    function setupDynamicSections() {
+        // Escuchar el evento personalizado del Navbar para cambiar de sección
+        document.addEventListener("switch-section", (e: any) => {
+            const targetSection = e.detail.section;
+            const workDiv = document.getElementById("section-work");
+            const aboutDiv = document.getElementById("section-about");
+            const contactDiv = document.getElementById("section-contact");
 
-        if (workDiv && aboutDiv && contactDiv) {
-            [workDiv, aboutDiv, contactDiv].forEach((div) =>
-                div.classList.add("hidden"),
-            );
+            if (workDiv && aboutDiv && contactDiv) {
+                [workDiv, aboutDiv, contactDiv].forEach((div) =>
+                    div.classList.add("hidden"),
+                );
 
-            let targetElement: HTMLElement | null = null;
-            if (targetSection === "about") {
-                aboutDiv.classList.remove("hidden");
-                targetElement = aboutDiv;
-            } else if (targetSection === "contact") {
-                contactDiv.classList.remove("hidden");
-                targetElement = contactDiv;
-            } else {
-                workDiv.classList.remove("hidden");
-                targetElement = workDiv;
+                let targetElement: HTMLElement | null = null;
+                if (targetSection === "about") {
+                    aboutDiv.classList.remove("hidden");
+                    targetElement = aboutDiv;
+                } else if (targetSection === "contact") {
+                    contactDiv.classList.remove("hidden");
+                    targetElement = contactDiv;
+                } else {
+                    workDiv.classList.remove("hidden");
+                    targetElement = workDiv;
+                }
+
+                // Scroll suave hasta la sección
+                if (targetElement) {
+                    const headerOffset = 80;
+                    const elementPosition =
+                        targetElement.getBoundingClientRect().top;
+                    const offsetPosition =
+                        elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: "smooth",
+                    });
+                }
             }
+        });
 
-            // Scroll suave hasta la sección
-            if (targetElement) {
-                const headerOffset = 100; // Altura aproximada del navbar sticky
-                const elementPosition =
-                    targetElement.getBoundingClientRect().top;
-                const offsetPosition =
-                    elementPosition + window.pageYOffset - headerOffset;
-
-                window.scrollTo({
-                    top: offsetPosition,
-                    behavior: "smooth",
-                });
-            }
-        }
-    });
-
-    // Asegurarse de que la sección correcta esté visible al cargar (por si acaso)
-    document.addEventListener("astro:page-load", () => {
+        // Visibilidad inicial basada en URL
         const pathname = window.location.pathname;
         const workDiv = document.getElementById("section-work");
         const aboutDiv = document.getElementById("section-about");
@@ -245,5 +293,94 @@ const t = useTranslations(lang as any);
                 workDiv.classList.remove("hidden");
             }
         }
+
+        // Manejar el botón "Hablemos" del Hero
+        const talkBtn = document.getElementById("hero-talk-btn");
+        if (talkBtn) {
+            talkBtn.addEventListener("click", (e) => {
+                e.preventDefault();
+                const href = talkBtn.getAttribute("href") || "/about";
+
+                // Actualizar URL sin recargar
+                window.history.pushState({}, "", href);
+
+                // Disparar evento para cambiar a la sección about
+                document.dispatchEvent(
+                    new CustomEvent("switch-section", {
+                        detail: { section: "about" },
+                    }),
+                );
+            });
+        }
+    }
+
+    setupDynamicSections();
+    document.addEventListener("astro:page-load", setupDynamicSections);
+    document.addEventListener("astro:after-swap", setupDynamicSections);
+</script>
+
+<script>
+    let fourCount = 0;
+    let fourTimer: any;
+
+    function triggerJhin() {
+        const overlay = document.getElementById("jhin-overlay");
+        const text = document.getElementById("jhin-text");
+        const quote = document.getElementById("jhin-quote");
+
+        if (overlay && text && quote) {
+            // Activar overlay
+            overlay.classList.remove("opacity-0", "pointer-events-none");
+            overlay.classList.add("opacity-100");
+
+            // Secuencia dramática
+            setTimeout(() => {
+                text.classList.remove("opacity-0", "scale-50");
+                text.classList.add("opacity-100", "scale-100");
+            }, 300);
+
+            setTimeout(() => {
+                quote.classList.remove("opacity-0", "translate-y-10");
+                quote.classList.add("opacity-100", "translate-y-0");
+            }, 800);
+
+            // Cerrar automáticamente después de la función
+            setTimeout(() => {
+                overlay.classList.remove("opacity-100");
+                overlay.classList.add("opacity-0");
+
+                // Resetear estados para la próxima vez después de que termine la transición
+                setTimeout(() => {
+                    overlay.classList.add("pointer-events-none");
+                    text.classList.add("opacity-0", "scale-50");
+                    text.classList.remove("opacity-100", "scale-100");
+                    quote.classList.add("opacity-0", "translate-y-10");
+                    quote.classList.remove("opacity-100", "translate-y-0");
+                }, 1000);
+            }, 5000);
+        }
+    }
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "4") {
+            fourCount++;
+            clearTimeout(fourTimer);
+
+            if (fourCount === 4) {
+                triggerJhin();
+                fourCount = 0;
+            } else {
+                fourTimer = setTimeout(() => {
+                    fourCount = 0;
+                }, 2000);
+            }
+        }
     });
 </script>
+
+<style>
+    #jhin-text {
+        text-shadow: 0 0 30px rgba(211, 233, 122, 0.4);
+        font-family: "Times New Roman", serif;
+    }
+</style>

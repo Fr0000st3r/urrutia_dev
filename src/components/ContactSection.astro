@@ -5,103 +5,230 @@ const lang = Astro.currentLocale || "es";
 const t = useTranslations(lang as any);
 ---
 
-<section
-    id="contact"
-    class="flex flex-col max-w-[1200px] mx-auto my-[80px] px-4"
->
-    <div class="flex flex-col md:flex-row gap-x-[80px]">
-        <div class="flex flex-col w-full md:w-1/3 mb-10 md:mb-0">
-            <h2 class="text-[60px] font-bold text-[#fff] leading-[1.2] mb-6">
+<section id="contact" class="flex flex-col max-w-[1200px] mx-auto px-4">
+    <div class="flex flex-col lg:flex-row gap-10 lg:gap-x-[80px]">
+        <!-- Left Side: Title and Email -->
+        <div class="flex flex-col w-full lg:w-1/3 text-center lg:text-left">
+            <h2
+                class="text-[48px] md:text-[60px] font-bold text-[#fff] leading-[1.1] mb-6"
+            >
                 {t("contact.title")}
             </h2>
+            <a
+                href="mailto:code.urrutia@gmail.com"
+                class="text-[#D3E97A] text-[18px] md:text-[20px] font-[100] hover:underline transition-all break-all"
+            >
+                code.urrutia@gmail.com
+            </a>
+
+            <p
+                class="text-white opacity-60 mt-8 font-[100] max-w-[300px] mx-auto lg:mx-0"
+            >
+                Contact links and socials are also available above.
+            </p>
         </div>
 
-        <form class="flex-1 flex flex-col gap-6" onsubmit="return false">
-            <div class="flex flex-col gap-2">
-                <label
-                    for="name"
-                    class="text-white opacity-80 text-[14px] uppercase font-bold"
-                >
-                    {t("contact.name")}
-                </label>
-                <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    maxlength="40"
-                    pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+"
-                    required
-                    class="bg-[#1A1A1A] border border-[#484848] rounded-lg p-4 text-white focus:border-[#D3E97A] outline-none transition-colors"
-                />
-            </div>
+        <!-- Right Side: Form -->
+        <div class="flex-1 w-full max-w-[700px] mx-auto lg:mx-0">
+            <div id="form-container">
+                <form id="contact-form" class="flex flex-col gap-6">
+                    <!-- Form Configuration -->
+                    <input
+                        type="hidden"
+                        name="_subject"
+                        value="Lead - UrrutiaDev"
+                    />
+                    <input type="hidden" name="_captcha" value="false" />
+                    <input type="hidden" name="_template" value="table" />
 
-            <div class="flex flex-col gap-2">
-                <label
-                    for="email"
-                    class="text-white opacity-80 text-[14px] uppercase font-bold"
-                >
-                    {t("contact.email")}
-                </label>
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    required
-                    class="bg-[#1A1A1A] border border-[#484848] rounded-lg p-4 text-white focus:border-[#D3E97A] outline-none transition-colors"
-                />
-            </div>
+                    <div class="flex flex-col gap-2">
+                        <label
+                            for="name"
+                            class="text-white opacity-80 text-[12px] md:text-[14px] uppercase font-bold tracking-wider"
+                        >
+                            {t("contact.name")}
+                        </label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            maxlength="40"
+                            pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+"
+                            required
+                            class="bg-[#1A1A1A] border border-[#484848] rounded-lg p-3 md:p-4 text-white focus:border-[#D3E97A] outline-none transition-colors"
+                        />
+                    </div>
 
-            <div class="flex flex-col gap-2">
-                <label
-                    for="subject"
-                    class="text-white opacity-80 text-[14px] uppercase font-bold"
-                >
-                    {t("contact.subject")}
-                </label>
-                <select
-                    id="subject"
-                    name="subject"
-                    class="bg-[#1A1A1A] border border-[#484848] rounded-lg p-4 text-white focus:border-[#D3E97A] outline-none transition-colors appearance-none cursor-pointer"
-                >
-                    <option value="" disabled selected
-                        >{t("contact.subject.default")}</option
+                    <div class="flex flex-col gap-2">
+                        <label
+                            for="email"
+                            class="text-white opacity-80 text-[12px] md:text-[14px] uppercase font-bold tracking-wider"
+                        >
+                            {t("contact.email")}
+                        </label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            required
+                            class="bg-[#1A1A1A] border border-[#484848] rounded-lg p-3 md:p-4 text-white focus:border-[#D3E97A] outline-none transition-colors"
+                        />
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <label
+                            for="subject"
+                            class="text-white opacity-80 text-[12px] md:text-[14px] uppercase font-bold tracking-wider"
+                        >
+                            {t("contact.subject")}
+                        </label>
+                        <div class="relative">
+                            <select
+                                id="subject"
+                                name="subject_choice"
+                                class="w-full bg-[#1A1A1A] border border-[#484848] rounded-lg p-3 md:p-4 text-white focus:border-[#D3E97A] outline-none transition-colors appearance-none cursor-pointer"
+                            >
+                                <option value="" disabled selected
+                                    >{t("contact.subject.default")}</option
+                                >
+                                <option value="recruitment"
+                                    >{t("contact.subject.recruitment")}</option
+                                >
+                                <option value="project"
+                                    >{t("contact.subject.project")}</option
+                                >
+                                <option value="other"
+                                    >{t("contact.subject.other")}</option
+                                >
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <label
+                            for="message"
+                            class="text-white opacity-80 text-[12px] md:text-[14px] uppercase font-bold tracking-wider"
+                        >
+                            {t("contact.message")}
+                        </label>
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="5"
+                            maxlength="240"
+                            required
+                            class="bg-[#1A1A1A] border border-[#484848] rounded-lg p-3 md:p-4 text-white focus:border-[#D3E97A] outline-none transition-colors resize-none"
+                        ></textarea>
+                    </div>
+
+                    <button
+                        type="submit"
+                        id="submit-btn"
+                        class="bg-[#D3E97A] text-[#0a0a0a] font-bold uppercase py-3 md:py-4 px-8 md:px-10 rounded-full hover:opacity-90 transition-opacity self-center lg:self-start mt-4 cursor-pointer flex items-center gap-2"
                     >
-                    <option value="recruitment"
-                        >{t("contact.subject.recruitment")}</option
-                    >
-                    <option value="project"
-                        >{t("contact.subject.project")}</option
-                    >
-                    <option value="other">{t("contact.subject.other")}</option>
-                </select>
+                        <span id="btn-text">{t("contact.button")}</span>
+                        <div
+                            id="btn-loader"
+                            class="hidden w-5 h-5 border-2 border-[#0a0a0a]/30 border-t-[#0a0a0a] rounded-full animate-spin"
+                        >
+                        </div>
+                    </button>
+                </form>
             </div>
 
-            <div class="flex flex-col gap-2">
-                <label
-                    for="message"
-                    class="text-white opacity-80 text-[14px] uppercase font-bold"
-                >
-                    {t("contact.message")}
-                </label>
-                <textarea
-                    id="message"
-                    name="message"
-                    rows="5"
-                    maxlength="240"
-                    required
-                    class="bg-[#1A1A1A] border border-[#484848] rounded-lg p-4 text-white focus:border-[#D3E97A] outline-none transition-colors resize-none"
-                ></textarea>
-            </div>
-
-            <button
-                type="submit"
-                class="bg-[#D3E97A] text-[#0a0a0a] font-bold uppercase py-4 px-10 rounded-full hover:opacity-90 transition-opacity self-start mt-4"
+            <div
+                id="thank-you-message"
+                class="hidden flex flex-col items-center justify-center h-full text-center p-6 md:p-10 bg-[#1A1A1A] border border-[#484848] rounded-lg"
             >
-                {t("contact.button")}
-            </button>
-        </form>
+                <div
+                    class="w-12 h-12 md:w-16 md:h-16 bg-[#D3E97A] rounded-full flex items-center justify-center mb-6"
+                >
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        md:width="32"
+                        md:height="32"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#0a0a0a"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        ><polyline points="20 6 9 17 4 12"></polyline></svg
+                    >
+                </div>
+                <p
+                    class="text-[20px] md:text-[24px] font-bold text-white mb-4 uppercase"
+                >
+                    {t("contact.success")}
+                </p>
+            </div>
+        </div>
     </div>
 </section>
+
+<script>
+    function setupForm() {
+        const form = document.getElementById("contact-form") as HTMLFormElement;
+        const formContainer = document.getElementById("form-container");
+        const thankYouMessage = document.getElementById("thank-you-message");
+        const submitBtn = document.getElementById(
+            "submit-btn",
+        ) as HTMLButtonElement;
+        const btnText = document.getElementById("btn-text");
+        const btnLoader = document.getElementById("btn-loader");
+
+        if (form && formContainer && thankYouMessage && submitBtn) {
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+
+                // Mostrar estado de carga
+                submitBtn.disabled = true;
+                btnText?.classList.add("hidden");
+                btnLoader?.classList.remove("hidden");
+
+                const formData = new FormData(form);
+                const data = Object.fromEntries(formData.entries());
+
+                try {
+                    const response = await fetch(
+                        "https://formsubmit.co/ajax/code.urrutia@gmail.com",
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                Accept: "application/json",
+                            },
+                            body: JSON.stringify(data),
+                        },
+                    );
+
+                    if (response.ok) {
+                        formContainer.classList.add("hidden");
+                        thankYouMessage.classList.remove("hidden");
+                    } else {
+                        throw new Error("Error al enviar");
+                    }
+                } catch (error) {
+                    console.error(error);
+                    alert(
+                        "Hubo un error al enviar el mensaje. Por favor intenta de nuevo.",
+                    );
+                } finally {
+                    submitBtn.disabled = false;
+                    btnText?.classList.remove("hidden");
+                    btnLoader?.classList.add("hidden");
+                }
+            });
+        }
+    }
+
+    // Inicializar
+    setupForm();
+    // Re-inicialiar tras transiciones de Astro si usas ClientRouter
+    document.addEventListener("astro:after-swap", setupForm);
+</script>
 
 <style>
     /* Estilo para el icono del select */
@@ -109,6 +236,19 @@ const t = useTranslations(lang as any);
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23484848'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
         background-repeat: no-repeat;
         background-position: right 1rem center;
-        background-size: 1.5rem;
+        background-size: 1.2rem;
+    }
+
+    .animate-spin {
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        from {
+            transform: rotate(0deg);
+        }
+        to {
+            transform: rotate(360deg);
+        }
     }
 </style>
