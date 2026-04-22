@@ -19,88 +19,118 @@ const t = useTranslations(lang as any);
     <Navbar />
 
     <!-- Hero Section - Introduction and main CTA -->
+    <!-- Hero Section - Introduction and main CTA -->
     <section
-        class="flex flex-col-reverse lg:flex-row max-w-[1200px] mx-auto gap-10 lg:gap-x-[80px] my-10 lg:my-[80px] px-4"
+        class="flex flex-col max-w-[1200px] mx-auto gap-8 my-10 lg:my-[80px] px-4"
     >
-        <div
-            class="text-[#fff] w-full lg:max-w-[544px] flex flex-col items-center lg:items-start justify-center text-center lg:text-left"
-        >
-            <div>
+        <!-- Fila superior: avatar + nombre -->
+        <div class="flex flex-col lg:flex-row lg:items-end gap-6 lg:gap-10">
+            <!-- Avatar circular con ring verde lima -->
+            <div
+                class="flex-shrink-0 self-start lg:self-end w-[200px] h-[200px] rounded-full p-[4px] bg-[#D3E97A]"
+            >
+                <img
+                    src="/img/io.jpg"
+                    alt="Carlos Urrutia"
+                    class="w-full h-full rounded-full object-cover object-top border-2 border-black"
+                />
+            </div>
+
+            <!-- Nombre grande -->
+            <p
+                class="text-[56px] md:text-[72px] lg:text-[100px] leading-[0.95] font-bold text-white tracking-tight"
+            >
+                <Fragment set:html={t("hero.title")} />
+            </p>
+        </div>
+
+        <!-- Fila inferior: desc + CTA -->
+        <div class="flex flex-col gap-6 border-t border-white/10 pt-8">
+            <!-- Descripción en dos columnas en desktop -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-16">
                 <p
-                    class="text-[48px] md:text-[60px] lg:text-[80px] leading-[1.1] font-bold"
-                >
-                    {t("hero.title")}
-                </p>
-                <p
-                    class="text-[16px] md:text-[18px] mt-4 font-[100] opacity-80"
+                    class="text-[15px] md:text-[17px] font-[100] text-white/70 leading-[1.65]"
                 >
                     {t("hero.desc")}
                 </p>
-                <div
-                    class="flex items-center justify-center lg:justify-start gap-x-4 mt-8 lg:mt-10"
-                >
-                    <a
-                        id="hero-talk-btn"
-                        href={lang === "es" ? "/about" : "/en/about"}
-                        class="text-black bg-[#D3E97A] py-3 px-[20px] md:px-[28px] rounded-full font-bold uppercase text-[14px] md:text-[16px] hover:opacity-90 transition-opacity cursor-pointer"
-                        >{t("hero.button")}</a
-                    >
-                    <div class="flex gap-4">
-                        <a
-                            href="https://www.linkedin.com/in/carlos-urrutia-66411424b/"
-                            target="_blank"
-                            aria-label="LinkedIn"
-                            class="hover:opacity-80 transition-opacity"
-                        >
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="28"
-                                height="28"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="#D3E97A"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                ><path
-                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
-                                ></path><rect width="4" height="12" x="2" y="9"
-                                ></rect><circle cx="4" cy="4" r="2"
-                                ></circle></svg
-                            >
-                        </a>
-                        <a
-                            href="https://github.com/Fr0000st3r"
-                            target="_blank"
-                            aria-label="GitHub"
-                            class="hover:opacity-80 transition-opacity"
-                        >
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="28"
-                                height="28"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="#D3E97A"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                ><path
-                                    d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
-                                ></path><path d="M9 18c-4.51 2-5-2-7-2"
-                                ></path></svg
-                            >
-                        </a>
-                    </div>
+
+                <!-- Stack badges -->
+                <div class="flex flex-wrap gap-2 content-start">
+                    {
+                        [
+                            "Laravel",
+                            "PHP",
+                            "Astro",
+                            "Tailwind CSS",
+                            "Alpine.js",
+                            "PostgreSQL",
+                        ].map((tech) => (
+                            <span class="inline-flex items-center px-3 py-1 rounded-full border border-white/10 bg-white/[0.04] text-white/60 text-[11px] font-medium uppercase tracking-[0.04em] hover:border-[#D3E97A]/40 hover:text-[#D3E97A] hover:bg-[#D3E97A]/5 transition-all duration-200 cursor-default">
+                                {tech}
+                            </span>
+                        ))
+                    }
                 </div>
             </div>
-        </div>
-        <div class="w-full lg:max-w-[600px] flex justify-center">
-            <img
-                src="/img/io.jpg"
-                alt="Carlos Urrutia"
-                class="rounded-2xl w-full max-w-[400px] lg:max-w-full h-auto object-cover"
-            />
+
+            <!-- CTA + Socials -->
+            <div class="flex items-center gap-x-4">
+                <a
+                    id="hero-talk-btn"
+                    href={lang === "es" ? "/about" : "/en/about"}
+                    class="text-black bg-[#D3E97A] py-3 px-[24px] rounded-full font-bold uppercase text-[13px] md:text-[14px] hover:opacity-90 transition-opacity cursor-pointer tracking-wide"
+                    >{t("hero.button")}</a
+                >
+                <div class="flex gap-4">
+                    <a
+                        href="https://www.linkedin.com/in/carlos-urrutia-66411424b/"
+                        target="_blank"
+                        aria-label="LinkedIn"
+                        class="hover:opacity-80 transition-opacity"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="#D3E97A"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path
+                                d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                            ></path>
+                            <rect width="4" height="12" x="2" y="9"></rect>
+                            <circle cx="4" cy="4" r="2"></circle>
+                        </svg>
+                    </a>
+                    <a
+                        href="https://github.com/Fr0000st3r"
+                        target="_blank"
+                        aria-label="GitHub"
+                        class="hover:opacity-80 transition-opacity"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="#D3E97A"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path
+                                d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
+                            ></path>
+                            <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -137,26 +167,52 @@ const t = useTranslations(lang as any);
                 class="flex flex-col max-w-[1200px] mx-auto my-10 lg:my-[80px]"
             >
                 <div
-                    class="flex flex-col w-full lg:w-[600px] mb-10 lg:mb-[80px] text-center lg:text-left"
+                    class="flex flex-col lg:flex-row justify-between items-end mb-10 lg:mb-[60px] gap-8"
                 >
-                    <p
-                        class="text-[40px] md:text-[50px] lg:text-[60px] font-bold text-[#fff] leading-[1.1]"
+                    <div class="max-w-[600px] text-center lg:text-left">
+                        <p
+                            class="text-[40px] md:text-[50px] lg:text-[60px] font-bold text-[#fff] leading-[1.1]"
+                        >
+                            {t("projects.title")}
+                        </p>
+                        <p
+                            class="text-[16px] md:text-[18px] mt-4 font-[100] text-[#fff] leading-[1.4] opacity-80"
+                        >
+                            {t("projects.desc")}
+                        </p>
+                    </div>
+
+                    <!-- Filters -->
+                    <div
+                        class="flex flex-wrap justify-center lg:justify-end gap-3"
                     >
-                        {t("projects.title")}
-                    </p>
-                    <p
-                        class="text-[16px] md:text-[18px] mt-4 font-[100] text-[#fff] leading-[1.4] opacity-80"
-                    >
-                        {t("projects.desc")}
-                    </p>
+                        <button class="filter-btn active" data-filter="all"
+                            >{t("projects.filter.all")}</button
+                        >
+                        <button class="filter-btn" data-filter="astro"
+                            >{t("projects.filter.astro")}</button
+                        >
+                        <button class="filter-btn" data-filter="tailwind"
+                            >{t("projects.filter.tailwind")}</button
+                        >
+                        <button class="filter-btn" data-filter="alpine"
+                            >{t("projects.filter.alpine")}</button
+                        >
+                        <button class="filter-btn" data-filter="api"
+                            >{t("projects.filter.api")}</button
+                        >
+                    </div>
                 </div>
 
-                <div id="projects-list" class="space-y-10 lg:space-y-20">
+                <div
+                    id="projects-list"
+                    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+                >
                     <ProjectCard
                         title={t("projects.los-pingos.title")}
                         description={t("projects.los-pingos.desc")}
                         image="/img/los_pingos_website_ss.jpg"
-                        category="front"
+                        category="astro tailwind api"
                         technologies={[
                             "Astro",
                             "Tailwind CSS",
@@ -170,7 +226,7 @@ const t = useTranslations(lang as any);
                         title={t("projects.regio.title")}
                         description={t("projects.regio.desc")}
                         image="/img/regio_website_ss.jpg"
-                        category="back"
+                        category="tailwind alpine api"
                         technologies={[
                             "Tailwind CSS",
                             "Alpine.js",
@@ -184,7 +240,7 @@ const t = useTranslations(lang as any);
                         title={t("projects.saba.title")}
                         description={t("projects.saba.desc")}
                         image="/img/saba_v__bio_website_ss.jpg"
-                        category="front"
+                        category="tailwind alpine api"
                         technologies={[
                             "Tailwind CSS",
                             "Alpine.js",
@@ -192,6 +248,40 @@ const t = useTranslations(lang as any);
                             "API Rest",
                         ]}
                         liveLink="https://promociones.saba.com.mx/v-bio"
+                    />
+                    <!-- More Projects placeholder -->
+                    <ProjectCard
+                        title={t("projects.portfolio.title")}
+                        description={t("projects.portfolio.desc")}
+                        image="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=800"
+                        category="astro tailwind"
+                        technologies={[
+                            "Astro",
+                            "Tailwind CSS",
+                            "Framer Motion",
+                        ]}
+                        liveLink="#"
+                    />
+                    <ProjectCard
+                        title={t("projects.api.title")}
+                        description={t("projects.api.desc")}
+                        image="https://images.unsplash.com/photo-1558494949-ef010cbdcc48?auto=format&fit=crop&q=80&w=800"
+                        category="api"
+                        technologies={[
+                            "Node.js",
+                            "Express",
+                            "API Rest",
+                            "MySQL",
+                        ]}
+                        liveLink="#"
+                    />
+                    <ProjectCard
+                        title={t("projects.dentabot.title")}
+                        description={t("projects.dentabot.desc")}
+                        image="https://res.cloudinary.com/db5aa33ix/image/upload/v1776812263/dentabot/cover_dentabot.png"
+                        category="laravel api"
+                        technologies={["Laravel", "Telegram Bot", "Twilio"]}
+                        liveLink="#"
                     />
                 </div>
             </section>
@@ -314,9 +404,46 @@ const t = useTranslations(lang as any);
         }
     }
 
+    function setupProjectFiltering() {
+        const filterBtns = document.querySelectorAll(".filter-btn");
+        const projects = document.querySelectorAll(".project-card");
+
+        filterBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                // Update active state
+                filterBtns.forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+
+                const filter = btn.getAttribute("data-filter");
+
+                projects.forEach((project: any) => {
+                    const categories =
+                        project.getAttribute("data-category") || "";
+
+                    if (filter === "all" || categories.includes(filter)) {
+                        project.style.display = "flex";
+                        setTimeout(() => {
+                            project.style.opacity = "1";
+                            project.style.transform = "scale(1)";
+                        }, 10);
+                    } else {
+                        project.style.opacity = "0";
+                        project.style.transform = "scale(0.95)";
+                        setTimeout(() => {
+                            project.style.display = "none";
+                        }, 300);
+                    }
+                });
+            });
+        });
+    }
+
     setupDynamicSections();
-    document.addEventListener("astro:page-load", setupDynamicSections);
-    document.addEventListener("astro:after-swap", setupDynamicSections);
+    setupProjectFiltering();
+    document.addEventListener("astro:page-load", () => {
+        setupDynamicSections();
+        setupProjectFiltering();
+    });
 </script>
 
 <script>
@@ -382,5 +509,38 @@ const t = useTranslations(lang as any);
     #jhin-text {
         text-shadow: 0 0 30px rgba(211, 233, 122, 0.4);
         font-family: "Times New Roman", serif;
+    }
+
+    .filter-btn {
+        padding: 8px 20px;
+        border-radius: 99px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.05);
+        color: white;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .filter-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .filter-btn.active {
+        background: #d3e97a;
+        color: black;
+        border-color: #d3e97a;
+        font-weight: 700;
+        box-shadow: 0 4px 15px rgba(211, 233, 122, 0.3);
+    }
+
+    .project-card {
+        transition:
+            opacity 0.3s ease,
+            transform 0.3s ease;
     }
 </style>
